@@ -36,7 +36,7 @@ _public class **ZabbixController**
 
 > getZabbixConfig
 
-* public String getZabbixConfig(Model model) *
+*public String getZabbixConfig(Model model)*
 
 
 **returns**
@@ -69,7 +69,7 @@ _public class **ZabbixService**
 
 > setZabbixRequestSource
 
-* boolean setZabbixRequestSource() *
+*boolean setZabbixRequestSource()*
 set the ZabbixRequestSource
 **returns**
 boolbean
@@ -91,7 +91,7 @@ String ,String
 
 ### ZabbixServicelmp
 
-* com.xlab.service.imp*
+*com.xlab.service.imp*
 
 _public class **ZabbixServicelmp** 
 
@@ -162,7 +162,7 @@ the realization of ZabbixService
 
 ### ZabbixInfluxService
 
-* com.xlab.service*
+*com.xlab.service*
 
 _public class **ZabbixInfluxService** 
 
@@ -179,7 +179,7 @@ boolbean
 WebInfluxRequest webInfluxRequest
 
 >insertEntity
-* void insertEntity(Map entity,Map<String,String> tags,String measurement)*
+*void insertEntity(Map entity,Map<String,String> tags,String measurement)*
 
 insert the Entity to Influx
 
@@ -267,7 +267,7 @@ set the Schedule to execute getAllItems function
 
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| *public ZabbixService * | zabbixService
+| *public ZabbixService* | zabbixService
 | *privateZabbixInfluxService* | zabbixInfluxService
 | *private string* | influxdbIp
 | *private string* | influxdbPort
@@ -298,7 +298,7 @@ _public class **Request **_
 #### Fields
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| *public  String *| method
+| *public  String*| method
 | *private string* | auth
 | *private Integer* | id
 
@@ -348,9 +348,9 @@ public class CsvBean
 #### Fields
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| * private List<String>  *| columns
-| * private List<List<Object>>  *| values
-| * private String  *| name
+| *private List<String>*| columns
+| *private List<List<Object>>*| values
+| *private String*| name
 
 #### Methods
 
@@ -366,18 +366,18 @@ name
 List<String>
 
 ###  WebInfluxRequest
-** com.xlab.entity.bean**
+**com.xlab.entity.bean**
 public class WebInfluxRequest
 
 #### Fields
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| * private String  *| influxUrl
-| * private  String *| influxIp
-| * private String  *| influxPort
-| * private String  *| influxUsename
-| * private String  *| influxUsePassword
-| * private String  *| influxDbName
+| *private String*| influxUrl
+| *private  String*| influxIp
+| *private String*| influxPort
+| *private String*| influxUsename
+| *private String*| influxUsePassword
+| *private String*| influxDbName
 
 #### Methods
 
