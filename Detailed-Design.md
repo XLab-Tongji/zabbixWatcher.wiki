@@ -101,64 +101,14 @@ the realization of ZabbixService
 
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| * private RestTemplateConfig *| restTemplateConfig
-| * private ZabbixInfluxService * |zabbixInfluxService
-| * private WebZabbixRequest *|webZabbixRequest
+| *private RestTemplateConfig*| restTemplateConfig
+| *private ZabbixInfluxService* |zabbixInfluxService
+| *private WebZabbixRequest*|webZabbixRequest
 
 ###Methods
 > setZabbixRequestSource
- @Override
-    public boolean setZabbixRequestSource(WebZabbixRequest webZabbixRequest) {
-        this.webZabbixRequest = webZabbixRequest;
-        return true;
-    }
 
 > setDiscoveryDelay
-@Override
-    public void setDiscoveryDelay(String delay,String itemprototype) {
-
-        Search searchKey_host = SearchBuilder.newBuilder().paramEntry("key_", webZabbixRequest.getZabbixHostname()).build();
-        Request request_hostget=RequestBuilder.newBuilder()
-                .paramEntry("search",searchKey_host.getParams())
-                .method("host.get")
-                .build();
-        String hostid=call(request_hostget).get("result").getAsJsonArray().get(0).getAsJsonObject().get("hostid").getAsString();
-        Search searchKey_discovery = SearchBuilder.newBuilder().paramEntry("key_", itemprototype).build();
-        Request request_get = RequestBuilder.newBuilder()
-                .paramEntry("hostids",hostid)
-                .paramEntry("search", searchKey_discovery.getParams())
-                .paramEntry("searchWildcardsEnabled",true)
-                .method("discoveryrule.get")
-                .build();
-        JsonArray result=call(request_get).get("result").getAsJsonArray();
-        Iterator discovery_it=result.iterator();
-        while(discovery_it.hasNext()) {
-            JsonObject discovery_e=(JsonObject) discovery_it.next();
-            Request request_update = RequestBuilder.newBuilder()
-                    .paramEntry("itemid", discovery_e.get("itemid").getAsString())
-                    .paramEntry("delay", delay)
-                    .method("discoveryrule.update")
-                    .build();
-            JsonObject updateObj = call(request_update);
-            Request request_getpro = RequestBuilder.newBuilder()
-                    .paramEntry("discoveryids", discovery_e.get("itemid").getAsString())
-                    .method("itemprototype.get")
-                    .build();
-            JsonArray result_prototype = call(request_getpro).get("result").getAsJsonArray();
-            Iterator iterator = result_prototype.iterator();
-            while (iterator.hasNext()) {
-                JsonObject element = (JsonObject) iterator.next();
-                Request request_delay = RequestBuilder.newBuilder()
-                        .paramEntry("itemid", element.get("itemid").getAsString())
-                        .paramEntry("delay", delay)
-                        .method("itemprototype.update")
-                        .build();
-                JsonObject delayObj = call(request_delay);
-            }
-        }
-    }
-    
-
 
 ### ZabbixInfluxService
 
@@ -217,44 +167,8 @@ the realization of ZabbixInfluxService
 
 >setInfluxRequestSource
 
-    @Override
-    public boolean setInfluxRequestSource(WebInfluxRequest webInfluxRequest) {
-        this.webInfluxRequest=webInfluxRequest;
-        return true;
-    }
-
-    >
-
-
 >insertEntity
  
- @Override
-    public void insertEntity(Map entity,Map<String,String> tags,String measurement) {
-        if(entity!=null) {
-            for (Object index : entity.keySet()) {
-                Map<String, Object> fields = new HashMap<>();
-                fields.put(((List)index).get(0).toString(),entity.get(index));
-                influxRepository.insert(webInfluxRequest.getInfluxDbName(), measurement, tags, fields,Long.parseLong((String)((List)index).get(1)));
-            }
-        }
-    }
-
-
->readData
-
- @Override
-    public CsvBean readData(String measurement) {
-        QueryResult.Series series=influxRepository.readData(webInfluxRequest.getInfluxDbName(),measurement);
-        List<String> columns=series.getColumns();
-        List<List<Object>>values=series.getValues();
-        CsvBean csvBean=new CsvBean();
-        csvBean.setColumns(columns);
-        csvBean.setValues(values);
-        csvBean.setName(series.getName());
-        return csvBean;
-    }
-
-
 ### ZabbixSchedule
 
 *com.xlab.schedule*
