@@ -69,7 +69,7 @@ _public class **ZabbixService**
 
 > setZabbixRequestSource
 
-*boolean setZabbixRequestSource() *
+* boolean setZabbixRequestSource() *
 set the ZabbixRequestSource
 **returns**
 boolbean
@@ -101,9 +101,9 @@ the realization of ZabbixService
 
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| * private RestTemplateConfig | restTemplateConfig
-| * private ZabbixInfluxService  |zabbixInfluxService
-| * private WebZabbixRequest |webZabbixRequest
+| * private RestTemplateConfig *| restTemplateConfig
+| * private ZabbixInfluxService * |zabbixInfluxService
+| * private WebZabbixRequest *|webZabbixRequest
 
 ###Methods
 > setZabbixRequestSource
