@@ -23,11 +23,11 @@ _public class **ZabbixController**
 
 | Modifier and Type | Field | Description |
 | :-- | :-- | :-- |
-| * private ZabbixService* | zabbixService
-| * private ZabbixInfluxService  |zabbixInfluxService
-| * private CsvBean |csvBean
-| * private boolean |zabbixConnected
-| * private boolean |influxConnected
+| *private ZabbixService* | zabbixService
+| *private ZabbixInfluxService*  |zabbixInfluxService
+| *private CsvBean* |csvBean
+| *private boolean* |zabbixConnected
+| *private boolean* |influxConnected
 
 
 
