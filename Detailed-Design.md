@@ -1,9 +1,20 @@
+# Detailed Design
+
+## 过程流设计
+- 配置zabbix序列图
+- 配置influxdb序列图
+- 查询下载序列图
 ![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/class.png)
 项目类图
 ![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/chart1.png)
 ![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/chart2.png)
 ![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/chart3.png)
 序列图
+
+## 类设计
+
+项目类图如下：
+
 ### ZabbixController
 
 *com.xlab.controller*
