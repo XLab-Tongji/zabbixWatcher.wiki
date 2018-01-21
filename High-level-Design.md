@@ -14,7 +14,9 @@
 
 ## 业务架构
 
-ZabbixWatcher UI层处理用户的点击与输入，与后端交互；Controll层处理业务逻辑，如下载、查询等功能；model层
+ZabbixWatcher UI层处理用户的点击与输入，与后端交互；Controll层处理业务逻辑，如下载、查询等功能；model层主要为javaBean，实现前端输入的映射以及json数据的封装。
+Zabbix server UI层为zabbix的简单配置，如item配置和host配置等；Controll层对外提供了zabbix api；model层为连接zabbix的mysql数据库，zabbix server与zabbix web均需与其交互。
+Influxdb UI层为常用类似sql语句，如建表、查询等；Controll层提供influxdb api，可实现数据的插入、measurement建立与策略创建等。
 ![business architecture](https://raw.githubusercontent.com/VVphe/ZabbixWatcherDoc/master/images/bussiness.png)
 
 
