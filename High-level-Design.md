@@ -29,6 +29,9 @@
 
 ### 数据库设计
 
+EDR如下：
+![ERD](https://raw.githubusercontent.com/XLab-Tongji/zabbixWatcher/master/images/highlevel/ERD.png)
+
 项目采用influxdb存储数据，influxdb可有效利用于时序序列持久化存储。存储结构如下，Point代表一条数据，由时间戳(time)、数据(field)、标签(tags)组成，即
 ![influxdb](https://raw.githubusercontent.com/VVphe/ZabbixWatcherDoc/master/images/influxdb.png)
 
