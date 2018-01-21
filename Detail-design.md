@@ -1,5 +1,9 @@
 ![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/class.png)
 项目类图
+![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/chart1.png)
+![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/chart2.png)
+![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/chart3.png)
+序列图
 ### ZabbixController
 
 *com.xlab.controller*
