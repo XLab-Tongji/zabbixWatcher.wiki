@@ -306,6 +306,29 @@ http://"+influxIp+":"+influxPort
 **returns**
 influxDbName
 
+### WebItemRequest
+**com.xlab.entity.bean**
+public class WebItemRequest
+
+#### Fields
+| Modifier and Type | Field | Description |
+| :-- | :-- | :-- |
+| *private String*| item
+
+#### Methods
+>getItem
+
+**returns**
+String
+
+> setItem
+
+**returns**
+void
+
+**parameters**
+String
+
 ### WebZabbixRequest
 **com.xlab.entity.bean**
 public class WebZabbixRequest implements Serializable
