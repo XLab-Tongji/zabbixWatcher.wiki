@@ -14,15 +14,18 @@
 
 ## 业务架构
 
+ZabbixWatcher UI层处理用户的点击与输入，与后端交互；Controll层处理业务逻辑，如下载、查询等功能；model层
 ![business architecture](https://raw.githubusercontent.com/VVphe/ZabbixWatcherDoc/master/images/bussiness.png)
 
 
 ## 技术架构
 
+本项目UI前端为浏览器，后端采用spring boot框架，利用influxdb-java库对数据库进行操作，并使用RestTemplate向zabbix server发送请求。
 ![technology architecture](https://raw.githubusercontent.com/VVphe/ZabbixWatcherDoc/master/images/technoly.png)
 
 ## 部署结构
 
+项目部署分为ZabbixWatcher部署以及必要的zabbix部署，ZabbixWatcher通过调用zabbix api实现核心功能。本项目部署均基于docker(zabbix agent除外)。
 ![deployment topology](https://raw.githubusercontent.com/VVphe/ZabbixWatcherDoc/master/images/deployment.png)
 
 ## 数据建模
