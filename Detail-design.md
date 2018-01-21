@@ -1,3 +1,5 @@
+![](https://github.com/XLab-Tongji/zabbixWatcher/wiki/images/class.png)
+项目类图
 ### ZabbixController
 
 *com.xlab.controller*
